@@ -1,4 +1,4 @@
-# CLAUDE.md — ha-maestro-mcz
+# AGENTS.md — ha-maestro-mcz
 
 ## Project
 Home Assistant custom integration for **MCZ Maestro pellet stoves** via cloud Socket.IO.
