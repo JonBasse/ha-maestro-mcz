@@ -31,7 +31,9 @@ tests/
 ├── test_sensor.py       # Sensor entity tests (native_value, init, device class)
 └── test_switch.py       # Switch entity tests (is_on, turn_on/off, commands)
 
-.github/workflows/ci.yml # CI: ruff lint, pytest, HACS validation, hassfest
+.forgejo/workflows/       # CI: gitleaks (ci.yml), ruff + pytest (validate.yml)
+.github/workflows/        # HACS validation + hassfest (validate.yml), runs on GitHub only
+requirements-dev.txt      # Pinned dev dependencies
 pyproject.toml            # pytest + ruff configuration
 ```
 
@@ -71,9 +73,11 @@ pyproject.toml            # pytest + ruff configuration
 
 ## Testing
 - **Framework:** pytest + pytest-asyncio
-- **Run:** `.venv/bin/pytest tests/ -v` (requires venv with homeassistant + python-socketio installed)
+- **Run:** `.venv/bin/pytest tests/ -v` (`python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`, Python 3.14)
 - **Suite:** 130+ tests covering controller, climate, sensor, switch, entity, config flow, and protocol types
-- **CI:** GitHub Actions (SHA-pinned) runs ruff lint, pytest, HACS validation, and hassfest on push/PR
+- **CI is split.** Forgejo (canonical, PRs live there) runs gitleaks, ruff and pytest. GitHub (push-mirror)
+  runs HACS validation and hassfest on every pushed branch: `hacs/action` can only validate github.com.
+  Check both before merging.
 - Controller tests mock Socket.IO via `AsyncMock`; entity tests use `MagicMock` controllers
 
 ## Commit Style
