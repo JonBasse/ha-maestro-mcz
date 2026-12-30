@@ -33,7 +33,6 @@ tests/
 
 .github/workflows/ci.yml # CI: ruff lint, pytest, HACS validation, hassfest
 pyproject.toml            # pytest + ruff configuration
-docs/plans/               # Implementation plans
 ```
 
 ## Architecture
