@@ -1,0 +1,25 @@
+# HACS + hassfest gate. These two jobs live HERE, not in `.forgejo/workflows/`: `hacs/action`
+# validates github.com's API view of the repository. `lint`, `test` and `gitleaks` stay on Forgejo.
+#
+# There is deliberately NO `pull_request:` trigger: pull requests live on Forgejo and every branch
+# is push-mirrored, so an unfiltered `push:` gives the verdict before a Forgejo merge.
+name: Validate
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hacs/action@22.5.0
+        with:
+          category: integration
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
